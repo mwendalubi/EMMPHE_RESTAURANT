@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Emmphen Restaurant — Order Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Added to cart!</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3 class="cart-title">Your Order</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <span class="ce-icon">🍽️</span>
+      <p>Your order is empty.<br>Add something delicious!</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">K 0</span></div>
+    <div class="cart-subtotal"><span>Delivery</span><span>K 25</span></div>
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">K 0</strong></div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="checkoutModal">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <div id="checkoutContent">
+      <h3>Complete Your Order</h3>
+      <p class="modal-sub">Fill in your details and we'll have your food ready.</p>
+
+      <div class="modal-order-summary" id="orderSummary"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="fname" placeholder="Your name"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="+260 9XX XXX XXX"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <input type="text" id="address" placeholder="Street address, area..."/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Order Type</label>
+          <select id="orderType">
+            <option>Delivery</option>
+            <option>Pickup</option>
+            <option>Dine In</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select id="payment">
+            <option>Mobile Money (Airtel/MTN/Zamtel)</option>
+            <option>Cash on Delivery</option>
+            <option>Cash on Pickup</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Special Instructions</label>
+        <textarea id="notes" placeholder="Allergies, spice level, extra sauce..."></textarea>
+      </div>
+      <button class="place-order-btn" onclick="placeOrder()">🛵 Place Order</button>
+    </div>
+    <div class="success-state" id="successState" style="display:none">
+      <span class="success-icon">🎉</span>
+      <h3>Order Placed!</h3>
+      <p>Thank you! Your order has been received.<br>We'll call you shortly to confirm.</p>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="scrollToTop()">Emmphen<span> Restaurant</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#footer">Contact</a></li>
+  </ul>
+  <button class="nav-cart-btn" onclick="openCart()">
+    🛒 Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ring">
+    <div class="hero-ring-inner">🍽️</div>
+  </div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Emmphen Restaurant</span>
+    <h1>Taste the<br><em>Difference.</em></h1>
+    <p class="hero-sub">Freshly prepared meals made with love. Order online for delivery, pickup, or dine-in — and experience food that feels like home.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-gold">Order Now</a>
+      <a href="#about" class="btn-outline-gold">Our Story</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge"><span class="badge-icon">⚡</span><div class="badge-text"><strong>Fast Delivery</strong>30–45 min</div></div>
+      <div class="badge"><span class="badge-icon">👨‍🍳</span><div class="badge-text"><strong>Fresh Daily</strong>Chef prepared</div></div>
+      <div class="badge"><span class="badge-icon">📍</span><div class="badge-text"><strong>Chingola</strong>We deliver</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Grilled Chicken</span><span>Nshima & Relish</span><span>T-Bone Steak</span><span>Grilled Fish</span><span>Burgers</span><span>Chips & Chicken</span><span>Pasta</span><span>Salads</span><span>Fresh Juice</span>
+    <span>Grilled Chicken</span><span>Nshima & Relish</span><span>T-Bone Steak</span><span>Grilled Fish</span><span>Burgers</span><span>Chips & Chicken</span><span>Pasta</span><span>Salads</span><span>Fresh Juice</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-tag">Our Menu</div>
+      <h2>What Would You<br>Like Today?</h2>
+    </div>
+  </div>
+
+  <div class="cat-tabs">
+    <button class="cat-tab active" onclick="filterMenu('all', this)">All Items</button>
+    <button class="cat-tab" onclick="filterMenu('main', this)">Main Dishes</button>
+    <button class="cat-tab" onclick="filterMenu('grills', this)">Grills</button>
+    <button class="cat-tab" onclick="filterMenu('zambian', this)">Zambian</button>
+    <button class="cat-tab" onclick="filterMenu('sides', this)">Sides</button>
+    <button class="cat-tab" onclick="filterMenu('drinks', this)">Drinks</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+
+    <!-- MAIN DISHES -->
+    <div class="menu-item reveal" data-cat="main">
+      <div class="item-visual" style="background:linear-gradient(135deg,#3a1a06,#6a3010,#9a5020)">
+        <div class="item-badge">Popular</div>
+        <span style="position:relative;z-index:1">🍔</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Classic Emmphen Burger</div>
+        <div class="item-desc">Juicy beef patty, lettuce, tomato, pickles, our special sauce on a toasted brioche bun.</div>
+        <div class="item-footer">
+          <div class="item-price">K 85 <small>/ each</small></div>
+          <button class="add-to-cart" onclick="addToCart('Classic Emmphen Burger', 85, '🍔')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-cat="main">
+      <div class="item-visual" style="background:linear-gradient(135deg,#1a2a3a,#2a4a5a,#4a7a8a)">
+        <span style="position:relative;z-index:1">🍝</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Creamy Chicken Pasta</div>
+        <div class="item-desc">Penne pasta in a rich cream sauce with grilled chicken, mushrooms and parmesan.</div>
+        <div class="item-footer">
+          <div class="item-price">K 95 <small>/ plate</small></div>
+          <button class="add-to-cart" onclick="addToCart('Creamy Chicken Pasta', 95, '🍝')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-cat="main">
+      <div class="item-visual" style="background:linear-gradient(135deg,#2a1a0a,#5a3a1a,#8a6030)">
+        <div class="item-badge">Chef's Pick</div>
+        <span style="position:relative;z-index:1">🍗</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Half Grilled Chicken</div>
+        <div class="item-desc">Marinated half chicken, char-grilled to perfection. Served with chips and coleslaw.</div>
+        <div class="item-footer">
+          <div class="item-price">K 110 <small>/ portion</small></div>
+          <button class="add-to-cart" onclick="addToCart('Half Grilled Chicken', 110, '🍗')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRILLS -->
+    <div class="menu-item reveal" data-cat="grills">
+      <div class="item-visual" style="background:linear-gradient(135deg,#3a0808,#6a1010,#9a2020)">
+        <div class="item-badge">Signature</div>
+        <span style="position:relative;z-index:1">🥩</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">T-Bone Steak</div>
+        <div class="item-desc">400g T-bone steak cooked to your preference. Served with fries, garlic bread and a side salad.</div>
+        <div class="item-footer">
+          <div class="item-price">K 185 <small>/ steak</small></div>
+          <button class="add-to-cart" onclick="addToCart('T-Bone Steak', 185, '🥩')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-cat="grills">
+      <div class="item-visual" style="background:linear-gradient(135deg,#1a3010,#2a5020,#4a8040)">
+        <span style="position:relative;z-index:1">🐟</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Grilled Bream</div>
+        <div class="item-desc">Whole fresh bream, marinated in herbs and lemon, char-grilled. Served with nshima or fries.</div>
+        <div class="item-footer">
+          <div class="item-price">K 130 <small>/ whole</small></div>
+          <button class="add-to-cart" onclick="addToCart('Grilled Bream', 130, '🐟')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-cat="grills">
+      <div class="item-visual" style="background:linear-gradient(135deg,#2a1a08,#4a3018,#7a5028)">
+        <span style="position:relative;z-index:1">🍢</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Beef Sosaties</div>
+        <div class="item-desc">Skewered marinated beef pieces, grilled over open flame. Served with dipping sauce and pap.</div>
+        <div class="item-footer">
+          <div class="item-price">K 105 <small>/ 4 skewers</small></div>
+          <button class="add-to-cart" onclick="addToCart('Beef Sosaties', 105, '🍢')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZAMBIAN -->
+    <div class="menu-item reveal" data-cat="zambian">
+      <div class="item-visual" style="background:linear-gradient(135deg,#1a2a10,#2a4a20,#4a7a30)">
+        <div class="item-badge">Local Fave</div>
+        <span style="position:relative;z-index:1">🫕</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Nshima & Chicken Stew</div>
+        <div class="item-desc">Traditional Zambian nshima served with a rich, slow-cooked chicken stew and fresh vegetables.</div>
+        <div class="item-footer">
+          <div class="item-price">K 80 <small>/ plate</small></div>
+          <button class="add-to-cart" onclick="addToCart('Nshima & Chicken Stew', 80, '🫕')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-cat="zambian">
+      <div class="item-visual" style="background:linear-gradient(135deg,#2a1a08,#4a3018,#7a5520)">
+        <span style="position:relative;z-index:1">🐄</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Nshima & Beef Relish</div>
+        <div class="item-desc">Soft nshima with tender beef in a tomato and onion relish. Served with cooked rape or cabbage.</div>
+        <div class="item-footer">
+          <div class="item-price">K 85 <small>/ plate</small></div>
+          <button class="add-to-cart" onclick="addToCart('Nshima & Beef Relish', 85, '🐄')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-cat="zambian">
+      <div class="item-visual" style="background:linear-gradient(135deg,#0a1a2a,#1a3a5a,#2a6a8a)">
+        <span style="position:relative;z-index:1">🐠</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Nshima & Kapenta</div>
+        <div class="item-desc">Classic Zambian meal — nshima with dried kapenta cooked in tomatoes and onion. A true local staple.</div>
+        <div class="item-footer">
+          <div class="item-price">K 65 <small>/ plate</small></div>
+          <button class="add-to-cart" onclick="addToCart('Nshima & Kapenta', 65, '🐠')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDES -->
+    <div class="menu-item reveal" data-cat="sides">
+      <div class="item-visual" style="background:linear-gradient(135deg,#2a2008,#4a3a10,#7a6020)">
+        <span style="position:relative;z-index:1">🍟</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Seasoned Chips</div>
+        <div class="item-desc">Crispy golden fries seasoned with our house spice blend. Served with tomato sauce and mayo.</div>
+        <div class="item-footer">
+          <div class="item-price">K 35 <small>/ portion</small></div>
+          <button class="add-to-cart" onclick="addToCart('Seasoned Chips', 35, '🍟')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-cat="sides">
+      <div class="item-visual" style="background:linear-gradient(135deg,#0a2a0a,#1a4a1a,#2a7a2a)">
+        <span style="position:relative;z-index:1">🥗</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Garden Salad</div>
+        <div class="item-desc">Fresh seasonal vegetables with cucumber, tomato, red onion and house vinaigrette dressing.</div>
+        <div class="item-footer">
+          <div class="item-price">K 40 <small>/ bowl</small></div>
+          <button class="add-to-cart" onclick="addToCart('Garden Salad', 40, '🥗')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-cat="sides">
+      <div class="item-visual" style="background:linear-gradient(135deg,#1a0a1a,#3a1a3a,#5a2a5a)">
+        <span style="position:relative;z-index:1">🍚</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Steamed Rice</div>
+        <div class="item-desc">Fluffy white or brown steamed rice — the perfect accompaniment to any stew or grill.</div>
+        <div class="item-footer">
+          <div class="item-price">K 25 <small>/ serving</small></div>
+          <button class="add-to-cart" onclick="addToCart('Steamed Rice', 25, '🍚')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-item reveal" data-cat="drinks">
+      <div class="item-visual" style="background:linear-gradient(135deg,#0a2a1a,#1a5a2a,#2a8a4a)">
+        <div class="item-badge">Fresh</div>
+        <span style="position:relative;z-index:1">🍹</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Fresh Mango Juice</div>
+        <div class="item-desc">100% freshly squeezed Zambian mangoes. No added sugar. Served chilled with ice.</div>
+        <div class="item-footer">
+          <div class="item-price">K 30 <small>/ 500ml</small></div>
+          <button class="add-to-cart" onclick="addToCart('Fresh Mango Juice', 30, '🍹')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-cat="drinks">
+      <div class="item-visual" style="background:linear-gradient(135deg,#1a0a0a,#3a1a0a,#5a3010)">
+        <span style="position:relative;z-index:1">☕</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Café Latte</div>
+        <div class="item-desc">Rich espresso with steamed milk. Available hot or iced. Ask about our flavoured syrups.</div>
+        <div class="item-footer">
+          <div class="item-price">K 35 <small>/ cup</small></div>
+          <button class="add-to-cart" onclick="addToCart('Café Latte', 35, '☕')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-item reveal" data-cat="drinks">
+      <div class="item-visual" style="background:linear-gradient(135deg,#0a1a2a,#1a3a5a,#2a5a8a)">
+        <span style="position:relative;z-index:1">🧃</span>
+      </div>
+      <div class="item-body">
+        <div class="item-name">Soft Drink</div>
+        <div class="item-desc">Coca-Cola, Fanta, Sprite, Twist. Can or 500ml bottle. Served cold.</div>
+        <div class="item-footer">
+          <div class="item-price">K 20 <small>/ bottle</small></div>
+          <button class="add-to-cart" onclick="addToCart('Soft Drink', 20, '🧃')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-left">
+    <div class="section-tag">Our Story</div>
+    <h2>Food Made<br>With Heart</h2>
+    <p>Emmphen Restaurant was born from a love of bringing people together over great food. Every dish on our menu is prepared fresh daily by our dedicated team of chefs using quality local ingredients.</p>
+    <p>Whether you're joining us for a quiet lunch, a family dinner, or ordering delivery to your door — we're committed to making every meal memorable.</p>
+    <div class="about-features">
+      <div class="af"><span class="af-icon">🌿</span><div class="af-text"><h5>Fresh Local Ingredients</h5><p>We source vegetables, fish and meat from local Zambian suppliers daily.</p></div></div>
+      <div class="af"><span class="af-icon">👨‍🍳</span><div class="af-text"><h5>Skilled Chefs</h5><p>Our kitchen team takes pride in every plate — from seasoning to presentation.</p></div></div>
+      <div class="af"><span class="af-icon">🛵</span><div class="af-text"><h5>Fast Delivery</h5><p>Orders delivered in 30–45 minutes within our delivery zones in Chingola.</p></div></div>
+    </div>
+  </div>
+  <div class="about-right">
+    <span class="ar-icon">👨‍🍳</span>
+    <div class="ar-quote">"Every meal is a<br>story worth telling."</div>
+    <div class="ar-cite">— Emmphen Kitchen Team</div>
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-cell">
+    <span class="info-icon">⏰</span>
+    <div class="info-text"><h5>Opening Hours</h5><p>Monday – Sunday<br>8:00 AM – 10:00 PM</p></div>
+  </div>
+  <div class="info-cell">
+    <span class="info-icon">📍</span>
+    <div class="info-text"><h5>Location</h5><p>Chingola, Zambia<br>Call for exact address</p></div>
+  </div>
+  <div class="info-cell">
+    <span class="info-icon">📞</span>
+    <div class="info-text"><h5>Contact & Orders</h5><p>+260 968 699 628<br>emmphen@restaurant.zm</p></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Emmphen Restaurant</div>
+      <p class="footer-about">Freshly prepared food delivered to your door or enjoyed in our warm, welcoming dining space in Chingola, Zambia.</p>
+    </div>
+    <div class="footer-col"><h5>Menu</h5><ul><li><a href="#menu">Main Dishes</a></li><li><a href="#menu">Grills</a></li><li><a href="#menu">Zambian Food</a></li><li><a href="#menu">Sides</a></li><li><a href="#menu">Drinks</a></li></ul></div>
+    <div class="footer-col"><h5>Info</h5><ul><li><a href="#about">About Us</a></li><li><a href="#">Delivery Policy</a></li><li><a href="#">Reservations</a></li><li><a href="#footer">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Emmphen Restaurant. All rights reserved.</p>
+    <p>🇿🇲 Proudly Zambian</p>
+  </div>
+</footer>
+</body>
+</html>
